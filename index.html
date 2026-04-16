@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Warning</title>
+    <style>
+        body {
+            background-color: black;
+            color: #0f0; /* لون أخضر مشابه لشاشات الهاكرز */
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 15px;
+            overflow: hidden;
+            transition: background-color 0.5s ease; /* تأثير انتقال ناعم عند كشف المقلب */
+        }
+        #terminal {
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .blinking-cursor {
+            font-weight: bold;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+        #alert-box {
+            display: none;
+            color: red;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 40px;
+            border: 2px solid red;
+            padding: 20px;
+            background-color: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        #joke-box {
+            display: none;
+            color: white;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 40vh; /* لتوسيط النص في الشاشة */
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Arial', sans-serif;
+            text-shadow: 2px 2px 4px #000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="terminal"></div>
+    <span class="blinking-cursor" id="cursor">_</span>
+
+    <div id="alert-box">
+        ⚠ تم اختراق النظام ⚠<br>
+        جاري تشفير الجهاز وسحب الصور والملفات...
+    </div>
+
+    <div id="joke-box">
+        🎉 مقلب أبريل! 🎉<br>
+        <span style="font-size: 20px;">تعيش وتاكل غيرها 😜 جهازك بأمان!</span>
+    </div>
+
+    <script>
+        const terminalDiv = document.getElementById('terminal');
+        const cursor = document.getElementById('cursor');
+        const alertBox = document.getElementById('alert-box');
+        const jokeBox = document.getElementById('joke-box');
+
+        // الرسائل الوهمية التي ستظهر تباعاً
+        const fakeLogs = [
+            "Initializing connection...",
+            "Bypassing security firewall...",
+            "Access Granted.",
+            "Rooting mobile device...",
+            "Locating IP address...",
+            "IP Found: 192.168.x.x",
+            "Extracting WhatsApp backup...",
+            "Downloading Photo Gallery [||||||||||] 100%",
+            "Extracting Contacts...",
+            "Uploading to remote server...",
+            "Transfer Complete."
+        ];
+
+        let index = 0;
+
+        function printLog() {
+            if (index < fakeLogs.length) {
+                // إضافة السطر الجديد
+                terminalDiv.innerHTML += fakeLogs[index] + "<br>";
+                index++;
+                
+                // النزول لأسفل الشاشة تلقائياً
+                window.scrollTo(0, document.body.scrollHeight);
+                
+                // تحديد وقت عشوائي لظهور السطر التالي لجعله يبدو واقعياً
+                let randomDelay = Math.floor(Math.random() * 700) + 300;
+                setTimeout(printLog, randomDelay);
+            } else {
+                // بعد انتهاء النصوص، اخفاء المؤشر واظهار رسالة التحذير الحمراء
+                setTimeout(() => {
+                    cursor.style.display = 'none';
+                    alertBox.style.display = 'block';
+                    
+                    // إضافة اهتزاز بسيط للشاشة لزيادة التوتر
+                    document.body.style.animation = "shake 0.5s infinite";
+
+                    // كشف المقلب بعد 4 ثواني من الرعب
+                    setTimeout(() => {
+                        // إيقاف الاهتزاز
+                        document.body.style.animation = "";
+                        // إخفاء كل العناصر المرعبة
+                        terminalDiv.style.display = "none";
+                        alertBox.style.display = "none";
+                        // تغيير لون الخلفية لإبعاد جو الهاكر
+                        document.body.style.backgroundColor = "#2c3e50"; 
+                        // إظهار رسالة المقلب
+                        jokeBox.style.display = "block";
+                    }, 4000); // 4000 مللي ثانية = 4 ثوانٍ
+
+                }, 1000);
+            }
+        }
+
+        // إضافة تأثير الاهتزاز عبر CSS مؤقتاً
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0% { transform: translate(1px, 1px) rotate(0deg); }
+                10% { transform: translate(-1px, -2px) rotate(-1deg); }
+                20% { transform: translate(-3px, 0px) rotate(1deg); }
+                30% { transform: translate(3px, 2px) rotate(0deg); }
+                40% { transform: translate(1px, -1px) rotate(1deg); }
+                50% { transform: translate(-1px, 2px) rotate(-1deg); }
+                60% { transform: translate(-3px, 1px) rotate(0deg); }
+                70% { transform: translate(3px, 1px) rotate(-1deg); }
+                80% { transform: translate(-1px, -1px) rotate(1deg); }
+                90% { transform: translate(1px, 2px) rotate(0deg); }
+                100% { transform: translate(1px, -2px) rotate(-1deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // بدء السكربت بعد ثانية من فتح الصفحة
+        setTimeout(printLog, 1000);
+    </script>
+
+</body>
+</html>
+
